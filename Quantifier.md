@@ -92,7 +92,7 @@ var pattern = Pattern
 
 Result: `\d{4,}`
 
-In the case of at leaset zero, the API will use the quantifier for `ZeroOrMore`.
+In the case of at least zero, the API will use the quantifier for `ZeroOrMore`.
 
 ```csharp
 var pattern = Pattern
@@ -102,7 +102,7 @@ var pattern = Pattern
 
 Result: `\d*`
 
-In the case of at leaset one, the API will use the quantifier for `OneOrMore`.
+In the case of at least one, the API will use the quantifier for `OneOrMore`.
 
 ```csharp
 var pattern = Pattern
@@ -124,7 +124,7 @@ var pattern = Pattern
 
 Result: `\d{,4}`
 
-In the case of at leaset one, the API will use the quantifier for `Optional`.
+In the case of at most one, the API will use the quantifier for `Optional`.
 
 ```csharp
 var pattern = Pattern
