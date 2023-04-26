@@ -10,7 +10,9 @@ var pattern = Pattern
 
 Result: `Hello`
 
-# Digit
+# Shorthands
+
+## Digit
 
 Returns a pattern that matches any digit character.
 
@@ -22,7 +24,7 @@ var pattern = Pattern
 
 Result: `\d`
 
-# Word
+## Word
 
 Returns a pattern that matches any word character.
 
@@ -34,9 +36,9 @@ var pattern = Pattern
 
 Result: `\w`
 
-# Group
+# Groups
 
-## Anonymous Group
+## Capturing Group
 
 Returns a pattern that matches the pattern in the group.
 
@@ -143,6 +145,48 @@ var pattern = Pattern
 ```
 
 Result: `((\d)|(\w))`
+
+# Character Class
+
+## Range
+
+Adds a range of characters to the character class.
+
+```csharp
+var pattern = Pattern
+    .With()
+    .CharacterClass(cc => cc.Range('a', 'z'));
+```
+
+Result: `[a-z]`
+
+```csharp
+var pattern = Pattern
+    .With()
+    .CharacterClass(Quantifier.OneOrMore, cc => cc.Range('a', 'z'));
+```
+
+Result: `[a-z]+`
+
+## OneOf
+
+Adds a set of characters to the character class.
+
+```csharp
+var pattern = Pattern
+    .With()
+    .CharacterClass(cc => cc.OneOf('a', 'b', '-', '+'));
+```
+
+Result: `[az-+]`
+
+```csharp
+var pattern = Pattern
+    .With()
+    .CharacterClass(Quantifier.OneOrMore, cc => cc.OneOf('a', 'b', '-', '+'));
+```
+
+Result: `[az-+]+`
 
 # Quantifier
 
