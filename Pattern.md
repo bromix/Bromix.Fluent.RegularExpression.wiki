@@ -34,6 +34,30 @@ var pattern = Pattern
 
 Result: `\w`
 
+# Group
+
+Returns a pattern that matches the pattern in the group.
+
+```csharp
+var pattern = Pattern
+    .With()
+    .Group(g => g.Digit(Quantifier.Exactly(4)));
+```
+
+Result: `(\d{4})`
+
+# Named Group
+
+Returns a pattern that matches the pattern in the named group.
+
+```csharp
+var pattern = Pattern
+    .With()
+    .Group("Year", g => g.Digit(Quantifier.Exactly(4)));
+```
+
+Result: `(?<Year>\d{4})`
+
 # StartOfLine
 
 Appends the "^" anchor to the current pattern to match the start of a line.
@@ -58,7 +82,9 @@ var pattern = Pattern
 
 Result: `$`
 
-# OneOf (string)
+# OneOf
+
+## Literals
 
 This function returns a pattern that matches the first, second, or any additional literal provided.
 
@@ -78,7 +104,7 @@ var pattern = Pattern
 
 Result: `(Hello|World)+`
 
-# OneOf (char)
+## Character Class
 
 This function returns a pattern that matches the first, second, or any additional characters provided. It is a shorthand
 function for a character class.
@@ -98,3 +124,18 @@ var pattern = Pattern
 ```
 
 Result: `[az-+]+`
+
+## Pattern
+
+It's also possible to create a `OneOf` based on additional patterns.
+
+```csharp
+var pattern = Pattern
+    .With()
+    .OneOf(
+        p => p.Digit(),
+        p => p.Word()
+    ); 
+```
+
+Result: `((\d)|(\w))`
