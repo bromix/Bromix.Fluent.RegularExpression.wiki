@@ -79,3 +79,36 @@ var pattern = Pattern
 ```
 
 Result: `\d`
+
+# AtLeast
+
+Represents at least the specified number of occurrences of the previous element.
+
+```csharp
+var pattern = Pattern
+    .With()
+    .Digit(Quantifier.AtLeast(4));
+```
+
+Result: `\d{4,}`
+
+In the case of at leaset zero, the API will use the quantifier for zero or more.
+
+```csharp
+var pattern = Pattern
+    .With()
+    .Digit(Quantifier.AtLeast(0));
+```
+
+Result: `\d*`
+
+
+In the case of at leaset one, the API will use the quantifier for one or more.
+
+```csharp
+var pattern = Pattern
+    .With()
+    .Digit(Quantifier.AtLeast(1));
+```
+
+Result: `\d+`
